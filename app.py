@@ -49,22 +49,21 @@ weights = {
     "FMCG": {
         "roce": 0.18, "debt_equity": 0.15, "op_margin": 0.17, "fcf_yield": 0.15,
         "rev_cagr": 0.10, "asset_turnover": 0.12, "wc_cycle": 0.08, "promoter_pledge": 0.15
-    },
-    # Add others as needed
+    }
 }
 
 # Scoring logic
 def score_parameter(value, param, sector):
     w = weights[sector][param]
     
-    if param == "roce": return w * min(100, max(0, (value - 5) / 15))  # 5% = 0, 20% = 100
-    if param == "debt_equity": return w * min(100, max(0, (2.0 - value) / 2.0))  # 2.0 = 0, 0 = 100
-    if param == "op_margin": return w * min(100, max(0, (value - 5) / 20))  # 5% = 0, 25% = 100
-    if param == "fcf_yield": return w * min(100, max(0, (value - 1) / 5))  # 1% = 0, 6% = 100
-    if param == "rev_cagr": return w * min(100, max(0, (value - 5) / 15))  # 5% = 0, 20% = 100
-    if param == "asset_turnover": return w * min(100, max(0, (value - 0.5) / 1.5))  # 0.5 = 0, 2.0 = 100
-    if param == "wc_cycle": return w * min(100, max(0, (120 - value) / 120))  # 120d = 0, 0d = 100
-    if param == "promoter_pledge": return w * min(100, max(0, (50 - value) / 50))  # 50% = 0, 0% = 100
+    if param == "roce": return w * min(100, max(0, (value - 5) / 15))
+    if param == "debt_equity": return w * min(100, max(0, (2.0 - value) / 2.0))
+    if param == "op_margin": return w * min(100, max(0, (value - 5) / 20))
+    if param == "fcf_yield": return w * min(100, max(0, (value - 1) / 5))
+    if param == "rev_cagr": return w * min(100, max(0, (value - 5) / 15))
+    if param == "asset_turnover": return w * min(100, max(0, (value - 0.5) / 1.5))
+    if param == "wc_cycle": return w * min(100, max(0, (120 - value) / 120))
+    if param == "promoter_pledge": return w * min(100, max(0, (50 - value) / 50))
     
     return 0
 
@@ -124,7 +123,7 @@ fig.update_layout(
     height=500
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch')  # ✅ FIXED: use_container_width → width='stretch'
 
 # Detailed breakdown
 st.subheader("📋 Parameter Breakdown")
